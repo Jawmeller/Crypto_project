@@ -1,0 +1,482 @@
+[
+  {
+    "case": 1,
+    "mode": "weak",
+    "bits": 32,
+    "n": 4999071,
+    "keygen_ms": 0.01621246337890625,
+    "attack_ms": 0.007867813110351562,
+    "attack_success": true,
+    "decrypted_correctly": false
+  },
+  {
+    "case": 2,
+    "mode": "strong",
+    "bits": 32,
+    "n": 2065008251,
+    "keygen_ms": 0.05435943603515625,
+    "attack_ms": 0.08797645568847656,
+    "attack_success": true,
+    "decrypted_correctly": true
+  },
+  {
+    "case": 3,
+    "mode": "weak",
+    "bits": 32,
+    "n": 104566441,
+    "keygen_ms": 0.006198883056640625,
+    "attack_ms": 0.0045299530029296875,
+    "attack_success": true,
+    "decrypted_correctly": false
+  },
+  {
+    "case": 4,
+    "mode": "strong",
+    "bits": 32,
+    "n": 1546362529,
+    "keygen_ms": 0.03528594970703125,
+    "attack_ms": 0.05030632019042969,
+    "attack_success": true,
+    "decrypted_correctly": true
+  },
+  {
+    "case": 5,
+    "mode": "weak",
+    "bits": 32,
+    "n": 129740345,
+    "keygen_ms": 0.005245208740234375,
+    "attack_ms": 0.00476837158203125,
+    "attack_success": true,
+    "decrypted_correctly": false
+  },
+  {
+    "case": 6,
+    "mode": "strong",
+    "bits": 32,
+    "n": 3170860793,
+    "keygen_ms": 0.04863739013671875,
+    "attack_ms": 0.2148151397705078,
+    "attack_success": true,
+    "decrypted_correctly": true
+  },
+  {
+    "case": 7,
+    "mode": "weak",
+    "bits": 32,
+    "n": 3703161,
+    "keygen_ms": 0.00476837158203125,
+    "attack_ms": 0.0040531158447265625,
+    "attack_success": true,
+    "decrypted_correctly": false
+  },
+  {
+    "case": 8,
+    "mode": "strong",
+    "bits": 32,
+    "n": 1897361503,
+    "keygen_ms": 0.041961669921875,
+    "attack_ms": 0.0705718994140625,
+    "attack_success": true,
+    "decrypted_correctly": true
+  },
+  {
+    "case": 9,
+    "mode": "weak",
+    "bits": 32,
+    "n": 11696425,
+    "keygen_ms": 0.005245208740234375,
+    "attack_ms": 0.004291534423828125,
+    "attack_success": true,
+    "decrypted_correctly": false
+  },
+  {
+    "case": 10,
+    "mode": "strong",
+    "bits": 32,
+    "n": 2157325073,
+    "keygen_ms": 0.04673004150390625,
+    "attack_ms": 0.061511993408203125,
+    "attack_success": true,
+    "decrypted_correctly": true
+  },
+  {
+    "case": 11,
+    "mode": "weak",
+    "bits": 32,
+    "n": 7294105,
+    "keygen_ms": 0.0050067901611328125,
+    "attack_ms": 0.0050067901611328125,
+    "attack_success": true,
+    "decrypted_correctly": false
+  },
+  {
+    "case": 12,
+    "mode": "strong",
+    "bits": 32,
+    "n": 2613468553,
+    "keygen_ms": 0.07748603820800781,
+    "attack_ms": 0.16045570373535156,
+    "attack_success": true,
+    "decrypted_correctly": true
+  },
+  {
+    "case": 13,
+    "mode": "weak",
+    "bits": 64,
+    "n": 2945139620361762747,
+    "keygen_ms": 0.011444091796875,
+    "attack_ms": 0.005245208740234375,
+    "attack_success": true,
+    "decrypted_correctly": false
+  },
+  {
+    "case": 14,
+    "mode": "strong",
+    "bits": 64,
+    "n": 15543293587922162509,
+    "keygen_ms": 0.17118453979492188,
+    "attack_ms": 23.36430549621582,
+    "attack_success": true,
+    "decrypted_correctly": true
+  },
+  {
+    "case": 15,
+    "mode": "weak",
+    "bits": 64,
+    "n": 2541242374676932563,
+    "keygen_ms": 0.016689300537109375,
+    "attack_ms": 0.009059906005859375,
+    "attack_success": true,
+    "decrypted_correctly": false
+  },
+  {
+    "case": 16,
+    "mode": "strong",
+    "bits": 64,
+    "n": 10016762171871336949,
+    "keygen_ms": 0.15211105346679688,
+    "attack_ms": 16.120433807373047,
+    "attack_success": true,
+    "decrypted_correctly": true
+  },
+  {
+    "case": 17,
+    "mode": "weak",
+    "bits": 64,
+    "n": 5219614535054555475,
+    "keygen_ms": 0.024557113647460938,
+    "attack_ms": 0.009059906005859375,
+    "attack_success": true,
+    "decrypted_correctly": false
+  },
+  {
+    "case": 18,
+    "mode": "strong",
+    "bits": 64,
+    "n": 13291338360346145287,
+    "keygen_ms": 0.2071857452392578,
+    "attack_ms": 36.59486770629883,
+    "attack_success": true,
+    "decrypted_correctly": true
+  },
+  {
+    "case": 19,
+    "mode": "weak",
+    "bits": 64,
+    "n": 71545504942599435,
+    "keygen_ms": 0.021457672119140625,
+    "attack_ms": 0.007867813110351562,
+    "attack_success": true,
+    "decrypted_correctly": false
+  },
+  {
+    "case": 20,
+    "mode": "strong",
+    "bits": 64,
+    "n": 10742701278975855817,
+    "keygen_ms": 0.2167224884033203,
+    "attack_ms": 50.47130584716797,
+    "attack_success": true,
+    "decrypted_correctly": true
+  },
+  {
+    "case": 21,
+    "mode": "weak",
+    "bits": 64,
+    "n": 1631076614186665555,
+    "keygen_ms": 0.0209808349609375,
+    "attack_ms": 0.007867813110351562,
+    "attack_success": true,
+    "decrypted_correctly": false
+  },
+  {
+    "case": 22,
+    "mode": "strong",
+    "bits": 64,
+    "n": 9504303136414086191,
+    "keygen_ms": 0.21409988403320312,
+    "attack_ms": 49.240827560424805,
+    "attack_success": true,
+    "decrypted_correctly": true
+  },
+  {
+    "case": 23,
+    "mode": "weak",
+    "bits": 64,
+    "n": 1894101390210091699,
+    "keygen_ms": 0.047206878662109375,
+    "attack_ms": 0.0247955322265625,
+    "attack_success": true,
+    "decrypted_correctly": false
+  },
+  {
+    "case": 24,
+    "mode": "strong",
+    "bits": 64,
+    "n": 14456376848956202119,
+    "keygen_ms": 0.1125335693359375,
+    "attack_ms": 65.99259376525879,
+    "attack_success": true,
+    "decrypted_correctly": true
+  },
+  {
+    "case": 25,
+    "mode": "weak",
+    "bits": 96,
+    "n": 6557453128458487831637633065,
+    "keygen_ms": 0.023365020751953125,
+    "attack_ms": 0.0095367431640625,
+    "attack_success": true,
+    "decrypted_correctly": false
+  },
+  {
+    "case": 26,
+    "mode": "strong",
+    "bits": 96,
+    "n": 33372149803679312731634857813,
+    "keygen_ms": 0.17714500427246094,
+    "attack_ms": 1000.0033378601074,
+    "attack_success": false,
+    "decrypted_correctly": true
+  },
+  {
+    "case": 27,
+    "mode": "weak",
+    "bits": 96,
+    "n": 4035859877318964312938423103,
+    "keygen_ms": 0.030279159545898438,
+    "attack_ms": 0.0095367431640625,
+    "attack_success": true,
+    "decrypted_correctly": false
+  },
+  {
+    "case": 28,
+    "mode": "strong",
+    "bits": 96,
+    "n": 50047160374541592510314475439,
+    "keygen_ms": 0.2002716064453125,
+    "attack_ms": 1000.0035762786865,
+    "attack_success": false,
+    "decrypted_correctly": true
+  },
+  {
+    "case": 29,
+    "mode": "weak",
+    "bits": 96,
+    "n": 11923976433511210264351189125,
+    "keygen_ms": 0.03337860107421875,
+    "attack_ms": 0.010251998901367188,
+    "attack_success": true,
+    "decrypted_correctly": false
+  },
+  {
+    "case": 30,
+    "mode": "strong",
+    "bits": 96,
+    "n": 53789160702466845889780239941,
+    "keygen_ms": 0.1964569091796875,
+    "attack_ms": 1000.0028610229492,
+    "attack_success": false,
+    "decrypted_correctly": true
+  },
+  {
+    "case": 31,
+    "mode": "weak",
+    "bits": 96,
+    "n": 8948369591865863717737662175,
+    "keygen_ms": 0.02288818359375,
+    "attack_ms": 0.008344650268554688,
+    "attack_success": true,
+    "decrypted_correctly": false
+  },
+  {
+    "case": 32,
+    "mode": "strong",
+    "bits": 96,
+    "n": 40608372224528693147800069867,
+    "keygen_ms": 0.35381317138671875,
+    "attack_ms": 1000.0026226043701,
+    "attack_success": false,
+    "decrypted_correctly": true
+  },
+  {
+    "case": 33,
+    "mode": "weak",
+    "bits": 96,
+    "n": 3843044235993230349500552805,
+    "keygen_ms": 0.05173683166503906,
+    "attack_ms": 0.009059906005859375,
+    "attack_success": true,
+    "decrypted_correctly": false
+  },
+  {
+    "case": 34,
+    "mode": "strong",
+    "bits": 96,
+    "n": 62340075168367324150193360317,
+    "keygen_ms": 0.26226043701171875,
+    "attack_ms": 1000.0028610229492,
+    "attack_success": false,
+    "decrypted_correctly": true
+  },
+  {
+    "case": 35,
+    "mode": "weak",
+    "bits": 96,
+    "n": 24381852053702763574021990475,
+    "keygen_ms": 0.02193450927734375,
+    "attack_ms": 0.0073909759521484375,
+    "attack_success": true,
+    "decrypted_correctly": false
+  },
+  {
+    "case": 36,
+    "mode": "strong",
+    "bits": 96,
+    "n": 33470613863272083937470913967,
+    "keygen_ms": 0.36525726318359375,
+    "attack_ms": 1000.0028610229492,
+    "attack_success": false,
+    "decrypted_correctly": true
+  },
+  {
+    "case": 37,
+    "mode": "weak",
+    "bits": 128,
+    "n": 148337790845667948071843370803366383291,
+    "keygen_ms": 0.02574920654296875,
+    "attack_ms": 0.012159347534179688,
+    "attack_success": true,
+    "decrypted_correctly": false
+  },
+  {
+    "case": 38,
+    "mode": "strong",
+    "bits": 128,
+    "n": 169736292846521052240411080349087824551,
+    "keygen_ms": 0.4947185516357422,
+    "attack_ms": 1000.0021457672119,
+    "attack_success": false,
+    "decrypted_correctly": true
+  },
+  {
+    "case": 39,
+    "mode": "weak",
+    "bits": 128,
+    "n": 75900127494409635436261874845954825565,
+    "keygen_ms": 0.019311904907226562,
+    "attack_ms": 0.013113021850585938,
+    "attack_success": true,
+    "decrypted_correctly": false
+  },
+  {
+    "case": 40,
+    "mode": "strong",
+    "bits": 128,
+    "n": 288407014247531209393159993081251232199,
+    "keygen_ms": 0.8153915405273438,
+    "attack_ms": 1000.0028610229492,
+    "attack_success": false,
+    "decrypted_correctly": true
+  },
+  {
+    "case": 41,
+    "mode": "weak",
+    "bits": 128,
+    "n": 23078952455668804658743985701998733231,
+    "keygen_ms": 0.026464462280273438,
+    "attack_ms": 0.024080276489257812,
+    "attack_success": true,
+    "decrypted_correctly": false
+  },
+  {
+    "case": 42,
+    "mode": "strong",
+    "bits": 128,
+    "n": 151517952523092056666358599295747514097,
+    "keygen_ms": 0.3705024719238281,
+    "attack_ms": 1000.0035762786865,
+    "attack_success": false,
+    "decrypted_correctly": true
+  },
+  {
+    "case": 43,
+    "mode": "weak",
+    "bits": 128,
+    "n": 15418228582049864162042878081098239145,
+    "keygen_ms": 0.025033950805664062,
+    "attack_ms": 0.009298324584960938,
+    "attack_success": true,
+    "decrypted_correctly": false
+  },
+  {
+    "case": 44,
+    "mode": "strong",
+    "bits": 128,
+    "n": 123370436365758777440557955454452208109,
+    "keygen_ms": 0.701904296875,
+    "attack_ms": 1000.0028610229492,
+    "attack_success": false,
+    "decrypted_correctly": true
+  },
+  {
+    "case": 45,
+    "mode": "weak",
+    "bits": 128,
+    "n": 32031538776464766650138957979358483335,
+    "keygen_ms": 0.019788742065429688,
+    "attack_ms": 0.007867813110351562,
+    "attack_success": true,
+    "decrypted_correctly": false
+  },
+  {
+    "case": 46,
+    "mode": "strong",
+    "bits": 128,
+    "n": 200520229488062762998939121026087048139,
+    "keygen_ms": 1.3070106506347656,
+    "attack_ms": 1000.002384185791,
+    "attack_success": false,
+    "decrypted_correctly": true
+  },
+  {
+    "case": 47,
+    "mode": "weak",
+    "bits": 128,
+    "n": 28354940734345616726241016177039875903,
+    "keygen_ms": 0.020265579223632812,
+    "attack_ms": 0.007867813110351562,
+    "attack_success": true,
+    "decrypted_correctly": false
+  },
+  {
+    "case": 48,
+    "mode": "strong",
+    "bits": 128,
+    "n": 206187957218917659377767358386797880063,
+    "keygen_ms": 0.8549690246582031,
+    "attack_ms": 1000.0030994415283,
+    "attack_success": false,
+    "decrypted_correctly": true
+  }
+]
