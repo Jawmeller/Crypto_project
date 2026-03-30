@@ -171,7 +171,7 @@ class LogPanel(tk.Frame):
             insertbackground=C["accent"],
             relief="flat", borderwidth=0,
             state="disabled",
-            wrap=tk.NONE,
+            wrap=tk.WORD,
         )
         self._box.pack(fill=tk.BOTH, expand=True)
 
@@ -828,15 +828,23 @@ class App(tk.Tk):
             key = rsa_keygen(bits, algorithm=algo_key)
             n, e, d, p, q = key["n"], key["e"], key["d"], key["p"], key["q"]
 
-            self._log(f"  n  = {hex(n)[:52]}…")
-            self._log(f"  p  = {hex(p)[:38]}…")
-            self._log(f"  q  = {hex(q)[:38]}…")
+            self._log(f"  n  = {hex(n)}")
+            self._log(f"  p  = {hex(p)}")
+            self._log(f"  q  = {hex(q)}")
             self._log(f"  e  = {e}")
+            self._log(f"  d  = {hex(d)}")
             self._log(f"  KeyGen : {key['keygen_ms']:.4f} ms", "dim")
 
             m = 9876; c = rsa_encrypt(m, e, n); m2 = rsa_decrypt(c, d, n)
-            ok_tag = "green" if m == m2 else "red"
-            self._log(f"  Enc/Dec test : {m} → ••• → {m2}  {'OK' if m==m2 else 'FAIL'}", ok_tag)
+            if m == m2:
+                self._log(f"  Enc/Dec test : {m} → ••• → {m2}  OK", "green")
+            else:
+                self._log(f"  Enc/Dec test : {m} → ••• → {m2}  FAIL", "red")
+                if algo_key == "fermat_weak":
+                    self._log(f"  ⚠ Expected for Fermat (Weak): p and q are composite", "yellow")
+                    self._log(f"    Carmichael numbers fool Fermat's test but break RSA math.", "yellow")
+                    self._log(f"    φ(n) = (p-1)(q-1) is incorrect when p,q are not prime.", "yellow")
+                    self._log(f"    This is exactly why weak keys are cryptographically broken.", "yellow")
             self._set_status("key generated")
 
         threading.Thread(target=task, daemon=True).start()
@@ -850,19 +858,72 @@ class App(tk.Tk):
         def task():
             self._log(f"⚔  Attacking {bits}-bit key [{ALGO_DISPLAY.get(algo_key, algo_key)}]", "header")
             key  = rsa_keygen(bits, algorithm=algo_key)
-            n, e, d = key["n"], key["e"], key["d"]
+            n, e, d, p, q = key["n"], key["e"], key["d"], key["p"], key["q"]
             msg  = 1337
             ct   = rsa_encrypt(msg, e, n)
 
+            # Show the full generated key
+            self._log(f"  ── Generated Key ──────────────────────────────", "dim")
+            self._log(f"  n  = {hex(n)}", "dim")
+            self._log(f"  p  = {hex(p)}", "dim")
+            self._log(f"  q  = {hex(q)}", "dim")
+            self._log(f"  e  = {e}", "dim")
+            self._log(f"  d  = {hex(d)}", "dim")
             self._log(f"  Ciphertext = {ct}", "dim")
+            self._log(f"  ── Attack ─────────────────────────────────────", "dim")
+
             atk = attack_rsa(n, e, timeout=4.0)
 
             if atk["success"]:
-                recovered = rsa_decrypt(ct, atk["d_cracked"], n)
+                atk_p, atk_q = atk["p"], atk["q"]
+                # For Fermat weak keys, atk_p/atk_q may themselves be composite
+                # (Carmichael * factor). We must find the TRUE prime factors of n
+                # by recursively factoring atk_p and atk_q until we have actual primes.
+                import math
+                from attack import pollards_rho
+
+                def full_factor(num):
+                    """Return all prime factors of num."""
+                    if num <= 1:
+                        return []
+                    # Trial division up to 10000
+                    for small in range(2, min(10001, num)):
+                        if num % small == 0:
+                            return [small] + full_factor(num // small)
+                    # Miller-Rabin check (reuse from primality)
+                    from primality import miller_rabin
+                    if miller_rabin(num):
+                        return [num]
+                    # Recurse with Pollard's Rho
+                    f = pollards_rho(num, timeout=2.0)
+                    if f and 1 < f < num:
+                        return full_factor(f) + full_factor(num // f)
+                    return [num]  # give up, treat as prime
+
+                # Collect all prime factors of n
+                all_factors = full_factor(atk_p) + full_factor(atk_q)
+
+                # lcm of (fi - 1) for all prime factors fi = lambda(n) (Carmichael totient)
+                # This is the correct totient even for composite p/q
+                lam = 1
+                for fi in all_factors:
+                    lam = lam * (fi - 1) // math.gcd(lam, fi - 1)
+
+                try:
+                    d_real = pow(e, -1, lam)
+                    recovered = rsa_decrypt(ct, d_real, n)
+                except Exception:
+                    d_real = atk["d_cracked"]
+                    recovered = rsa_decrypt(ct, d_real, n)
+
+                match = recovered == msg
                 self._log(f"  {atk['note']}", "red")
-                self._log(f"  Recovered p = {atk['p']}", "red")
-                self._log(f"  Cracked  d  = {atk['d_cracked']}", "red")
-                self._log(f"  Decrypted   = {recovered}  (original {msg})", "red")
+                self._log(f"  ── Compromised Key ────────────────────────────", "red")
+                self._log(f"  Pollard factor p = {atk_p}", "red")
+                self._log(f"  Pollard factor q = {atk_q}", "red")
+                self._log(f"  True factors     = {sorted(all_factors)}", "red")
+                self._log(f"  Cracked  d       = {hex(d_real)}", "red")
+                self._log(f"  Decrypted        = {recovered}  (original {msg})  {'✓ MATCH' if match else '✗ MISMATCH'}", "red")
                 self._set_pills([("BROKEN", C["red"])])
             else:
                 self._log(f"  {atk['note']}", "green")
